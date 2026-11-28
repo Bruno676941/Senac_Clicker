@@ -147,7 +147,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -595, y: -255, z: 0}
-  m_LocalScale: {x: 3.9475646, y: 3.9475646, z: 3.9475646}
+  m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1303193952}
@@ -1083,7 +1083,7 @@ MonoBehaviour:
   Computador_Completa_Sem_Animacao: {fileID: 2124524479}
   ComputadorLigando: {fileID: 195472031}
   Computador_Tela_Inicio: {fileID: 631804059}
-  tempoBoot: 3
+  tempoBoot: 0.5
 --- !u!1 &631804059
 GameObject:
   m_ObjectHideFlags: 0
@@ -1110,7 +1110,7 @@ Transform:
   m_GameObject: {fileID: 631804059}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -594.5, y: -255, z: 0}
+  m_LocalPosition: {x: -595, y: -255, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2317,7 +2317,7 @@ Transform:
   m_GameObject: {fileID: 2124524479}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -594.5, y: -255, z: 0}
+  m_LocalPosition: {x: -595, y: -255, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
