@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections;
 
 public class AbrirFecharPaineis : MonoBehaviour
 {
@@ -16,16 +17,27 @@ public class AbrirFecharPaineis : MonoBehaviour
     public GameObject Computador_Completa_Sem_Animacao;
     public GameObject ComputadorLigando;
     public GameObject Computador_Tela_Inicio;
-
+    [SerializeField] private float tempoBoot = 0.5f;
     void Start()
     {
+        estadoAtual = EstadoComputador.Desligado;
         layoutdarecepcao.SetActive(true);
         CanvaComputador.SetActive(false);
         Computador_Completa_Sem_Animacao.SetActive(false);
         ComputadorLigando.SetActive(false);
         Computador_Tela_Inicio.SetActive(false);
-        LigarComputador();
 
+    }
+     IEnumerator IrParaTelaInicial()
+    {
+        yield return new WaitForSeconds(3f);
+
+        estadoAtual = EstadoComputador.Ligado;
+
+        Computador_Completa_Sem_Animacao.SetActive(false);
+        ComputadorLigando.SetActive(false);
+        Computador_Tela_Inicio.SetActive(true);
+       
 
     }
 
@@ -35,7 +47,7 @@ public class AbrirFecharPaineis : MonoBehaviour
     }
     void AbrirPainelEFechaPainel()
     {
-       if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.E))
         {
             estadoAtual = EstadoComputador.Desligado;
             layoutdarecepcao.SetActive(!layoutdarecepcao.activeSelf);
@@ -44,19 +56,21 @@ public class AbrirFecharPaineis : MonoBehaviour
             ComputadorLigando.SetActive(false);
             Computador_Tela_Inicio.SetActive(false);
         }
-        if (estadoAtual == EstadoComputador.Desligado &&
-         Input.GetMouseButtonDown(0))
-        {
-            estadoAtual = EstadoComputador.Ligando;
-        }
+      
     }
+
+
     public void LigarComputador()
-    {
-        if (estadoAtual == EstadoComputador.Ligando)
-        {
-            Computador_Completa_Sem_Animacao.SetActive(false);
-            ComputadorLigando.SetActive(true);
-        }
+    { 
+
+        if (estadoAtual != EstadoComputador.Desligado)
+            return;
+
+        estadoAtual = EstadoComputador.Ligando;
+        Computador_Completa_Sem_Animacao.SetActive(false);
+        ComputadorLigando.SetActive(true);
+        Computador_Tela_Inicio.SetActive(false);
+        StartCoroutine(IrParaTelaInicial());
     }
          
 }

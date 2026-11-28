@@ -1083,6 +1083,7 @@ MonoBehaviour:
   Computador_Completa_Sem_Animacao: {fileID: 2124524479}
   ComputadorLigando: {fileID: 195472031}
   Computador_Tela_Inicio: {fileID: 631804059}
+  tempoBoot: 3
 --- !u!1 &631804059
 GameObject:
   m_ObjectHideFlags: 0
