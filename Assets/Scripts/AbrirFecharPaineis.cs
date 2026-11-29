@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections;
+using UnityEngine.UI;
 
 public class AbrirFecharPaineis : MonoBehaviour
 {
@@ -17,6 +18,9 @@ public class AbrirFecharPaineis : MonoBehaviour
     public GameObject Computador_Completa_Sem_Animacao;
     public GameObject ComputadorLigando;
     public GameObject Computador_Tela_Inicio;
+    public GameObject BarraDeTarefas_0;
+    public GameObject ProgramacaoAnimacao;
+    public Button BotaoLigaPC;
     [SerializeField] private float tempoBoot = 0.5f;
     void Start()
     {
@@ -26,6 +30,7 @@ public class AbrirFecharPaineis : MonoBehaviour
         Computador_Completa_Sem_Animacao.SetActive(false);
         ComputadorLigando.SetActive(false);
         Computador_Tela_Inicio.SetActive(false);
+        ProgramacaoAnimacao.SetActive(false);
 
     }
      IEnumerator IrParaTelaInicial()
@@ -34,10 +39,12 @@ public class AbrirFecharPaineis : MonoBehaviour
 
         estadoAtual = EstadoComputador.Ligado;
 
+        BotaoLigaPC.interactable = false;
+
         Computador_Completa_Sem_Animacao.SetActive(false);
         ComputadorLigando.SetActive(false);
         Computador_Tela_Inicio.SetActive(true);
-       
+        
 
     }
 
@@ -55,6 +62,7 @@ public class AbrirFecharPaineis : MonoBehaviour
             Computador_Completa_Sem_Animacao.SetActive(true);
             ComputadorLigando.SetActive(false);
             Computador_Tela_Inicio.SetActive(false);
+            BotaoLigaPC.interactable = true;
         }
       
     }
@@ -72,5 +80,21 @@ public class AbrirFecharPaineis : MonoBehaviour
         Computador_Tela_Inicio.SetActive(false);
         StartCoroutine(IrParaTelaInicial());
     }
-         
+
+    public void AbrirProgramacao()
+    {
+        Debug.Log("BOTAO CLICADO");
+        if (estadoAtual != EstadoComputador.Ligado)
+            return;
+        ProgramacaoAnimacao.SetActive(true);
+        Computador_Tela_Inicio.SetActive(false);
+    }
+    public void FecharProgramacao()
+    {
+        if (estadoAtual != EstadoComputador.Ligado)
+            return;
+        ProgramacaoAnimacao.SetActive(false);
+        Computador_Tela_Inicio.SetActive(true);
+    }
+
 }
