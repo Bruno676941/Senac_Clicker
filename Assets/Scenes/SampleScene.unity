@@ -185,8 +185,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -563,7 +563,6 @@ RectTransform:
   - {fileID: 751270190}
   - {fileID: 1795291932}
   - {fileID: 502886180}
-  - {fileID: 562946690}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -716,6 +715,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -841,6 +841,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56666c5a40171f54783dd416a44f42bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.Physics2DRaycaster
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_MaxRayIntersections: 0
 --- !u!1 &562946689
 GameObject:
   m_ObjectHideFlags: 0
@@ -867,13 +883,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 562946689}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2.461411, y: 9.581583, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1525841589}
-  m_Father: {fileID: 430025113}
+  m_Father: {fileID: 1303193952}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -986,7 +1002,7 @@ GameObject:
   - component: {fileID: 612751743}
   - component: {fileID: 612751742}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: TextoInvisivelParaOBotaoClickDinheiro
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1189,6 +1205,10 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 1565904239382495304
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
     - rid: 1982103345418207248
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
@@ -1196,7 +1216,7 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 1565904239382495304
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -1261,8 +1281,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Botaodinheiro
   Contadordinheiro: {fileID: 751270191}
-  Porclick: {fileID: 1025822458}
-  Porsegundo: {fileID: 612751742}
+  Porclick: {fileID: 612751742}
+  Porsegundo: {fileID: 1916327783}
   dinheiro: 0
   dinheiroclick: 1
   dinheirosec: 0
@@ -1316,6 +1336,7 @@ MonoBehaviour:
   Computador_Tela_Inicio: {fileID: 631804059}
   BarraDeTarefas_0: {fileID: 1589050356}
   ProgramacaoAnimacao: {fileID: 758402621}
+  BotaoLigaPC: {fileID: 562946691}
   tempoBoot: 0.5
 --- !u!114 &624607543
 MonoBehaviour:
@@ -1345,8 +1366,6 @@ MonoBehaviour:
   - {fileID: 1054091439338648886, guid: 7bda85a4f55dda74d8fe981c7db51f35, type: 3}
   Botaodinheiro: {fileID: 624607539}
   ProgramacaoAnimacao: {fileID: 758402623}
-  BotaoAbreProgramacao: {fileID: 1669944837}
-  BotaoFechaProgramacao: {fileID: 1361352785}
 --- !u!114 &624607544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1745,7 +1764,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &758402622
 Transform:
   m_ObjectHideFlags: 0
@@ -1755,7 +1774,7 @@ Transform:
   m_GameObject: {fileID: 758402621}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -595, y: -255, z: 0}
+  m_LocalPosition: {x: -595.4, y: -254.28, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1834,7 +1853,7 @@ GameObject:
   - component: {fileID: 862556463}
   - component: {fileID: 862556464}
   m_Layer: 4
-  m_Name: VisualeStudion_jogo_0
+  m_Name: VisualEstudio_jogo_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2163,6 +2182,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2124524480}
+  - {fileID: 562946690}
   - {fileID: 195472032}
   - {fileID: 631804060}
   - {fileID: 758402622}
@@ -2406,8 +2426,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 192.7, y: 119.9}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: 191.44516, y: 119.063446}
+  m_SizeDelta: {x: 204.0682, y: 35.8522}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1361352785
 MonoBehaviour:
@@ -3080,7 +3100,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1669944835}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.16386242, y: 0.65772885, z: 0.7516901}
   m_ConstrainProportionsScale: 0
@@ -3114,7 +3134,7 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 1, g: 0, b: 0, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -3137,9 +3157,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 624607544}
-        m_TargetAssemblyTypeName: NewMonoBehaviourScript, Assembly-CSharp
-        m_MethodName: Teste
+      - m_Target: {fileID: 624607542}
+        m_TargetAssemblyTypeName: AbrirFecharPaineis, Assembly-CSharp
+        m_MethodName: AbrirProgramacao
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3162,7 +3182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 0}
+  m_Color: {r: 1, g: 0, b: 0, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3661,8 +3681,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 147.5, y: 83.75}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: 147.5, y: 82.07689}
+  m_SizeDelta: {x: 160, y: 28.3965}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1988800875
 MonoBehaviour:

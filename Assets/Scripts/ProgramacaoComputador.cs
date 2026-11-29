@@ -6,9 +6,8 @@ public class ProgramacaoComputador : MonoBehaviour
     public Sprite[] frames;
     public Botaodinheiro Botaodinheiro;
     public SpriteRenderer ProgramacaoAnimacao;
-    public Button BotaoAbreProgramacao;
-    public Button BotaoFechaProgramacao;
-
+   
+   
     private int frameAtual = 0;
     void Start()
     {
@@ -26,6 +25,8 @@ public class ProgramacaoComputador : MonoBehaviour
         {
             frameAtual++;
         }
+
+        ProgramacaoAnimacao.sprite = frames[frameAtual];
     }
 
     void Update()
