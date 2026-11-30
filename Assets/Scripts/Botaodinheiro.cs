@@ -21,7 +21,7 @@ public class Botaodinheiro : MonoBehaviour
         dinheiro += dinheiroclick;
         Debug.Log("Dinheiro: " + dinheiro);
         Contadordinheiro.text = "Dinheiro: " + dinheiro;
-        Porclick.text = "Click: " + dinheiroclick;
+        
         Porsegundo.text = "Dinheiro/s: " + dinheirosec;
     }
     IEnumerator gerardinheiro()
