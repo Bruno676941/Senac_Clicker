@@ -1337,7 +1337,7 @@ MonoBehaviour:
   Computador_Tela_Inicio: {fileID: 631804059}
   BarraDeTarefas_0: {fileID: 1589050356}
   ProgramacaoAnimacao: {fileID: 758402621}
-  ChoopiTelaInicial_0: {fileID: 0}
+  ChoopiTelaInicial_0: {fileID: 1205490921}
   BotaoLigaPC: {fileID: 562946691}
   tempoBoot: 0.5
 --- !u!114 &624607543
