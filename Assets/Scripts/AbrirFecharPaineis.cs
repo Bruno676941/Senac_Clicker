@@ -20,6 +20,7 @@ public class AbrirFecharPaineis : MonoBehaviour
     public GameObject Computador_Tela_Inicio;
     public GameObject BarraDeTarefas_0;
     public GameObject ProgramacaoAnimacao;
+    public GameObject ChoopiTelaInicial_0;
     public Button BotaoLigaPC;
     [SerializeField] private float tempoBoot = 0.5f;
     void Start()
@@ -31,6 +32,7 @@ public class AbrirFecharPaineis : MonoBehaviour
         ComputadorLigando.SetActive(false);
         Computador_Tela_Inicio.SetActive(false);
         ProgramacaoAnimacao.SetActive(false);
+        ChoopiTelaInicial_0.SetActive(false);
 
     }
      IEnumerator IrParaTelaInicial()
@@ -95,6 +97,21 @@ public class AbrirFecharPaineis : MonoBehaviour
             return;
         ProgramacaoAnimacao.SetActive(false);
         Computador_Tela_Inicio.SetActive(true);
+    }
+
+    public void FecharLoja()
+    {
+        if (estadoAtual != EstadoComputador.Ligado)
+            return;
+        ChoopiTelaInicial_0.SetActive(false);
+        Computador_Tela_Inicio.SetActive(true);
+    }
+    public void AbrirLoja()
+    {
+        if (estadoAtual != EstadoComputador.Ligado)
+            return;
+        ChoopiTelaInicial_0.SetActive(true);
+        Computador_Tela_Inicio.SetActive(false);
     }
 
 }
