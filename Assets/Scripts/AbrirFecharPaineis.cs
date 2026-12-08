@@ -10,7 +10,9 @@ public class AbrirFecharPaineis : MonoBehaviour
         Desligado,
         Ligando,
         Ligado,
-        Desligando
+        Desligando,
+
+        transicao
     }
     public EstadoComputador estadoAtual;
     public GameObject CanvaComputador;
@@ -22,6 +24,7 @@ public class AbrirFecharPaineis : MonoBehaviour
     public GameObject ProgramacaoAnimacao;
     public GameObject ChoopiTelaInicial_0;
     public Button BotaoLigaPC;
+    public GameObject AnimacaoAbreLoja;
     [SerializeField] private float tempoBoot = 0.5f;
     void Start()
     {
@@ -48,6 +51,14 @@ public class AbrirFecharPaineis : MonoBehaviour
         Computador_Tela_Inicio.SetActive(true);
         
 
+    }
+    IEnumerator IrParaTelaLoja()
+    {
+        yield return new WaitForSeconds(3f);
+        estadoAtual = EstadoComputador.Ligado;
+        BotaoLigaPC.interactable = false;
+        AnimacaoAbreLoja.SetActive(false);
+        ChoopiTelaInicial_0.SetActive(true);
     }
 
     void Update()
@@ -110,8 +121,10 @@ public class AbrirFecharPaineis : MonoBehaviour
     {
         if (estadoAtual != EstadoComputador.Ligado)
             return;
-        ChoopiTelaInicial_0.SetActive(true);
+        estadoAtual = EstadoComputador.transicao;
+        AnimacaoAbreLoja.SetActive(true);
         Computador_Tela_Inicio.SetActive(false);
+        StartCoroutine(IrParaTelaLoja());
     }
 
 }
